@@ -1,0 +1,21 @@
+{"id": "l6_vcode_1001", "op": "l6_vcode_from_kind_version", "kind": 1, "version": 1}
+{"id": "l6_vcode_1002", "op": "l6_vcode_from_kind_version", "kind": 1, "version": 2}
+{"id": "l6_vcode_2001", "op": "l6_vcode_from_kind_version", "kind": 2, "version": 1}
+{"id": "l6_vcode_4001", "op": "l6_vcode_from_kind_version", "kind": 4, "version": 1}
+{"id": "l6_vcode_5001", "op": "l6_vcode_from_kind_version", "kind": 5, "version": 1}
+{"id": "l6_vcode_5002", "op": "l6_vcode_from_kind_version", "kind": 5, "version": 2}
+{"id": "l6_vcode_5005", "op": "l6_vcode_from_kind_version", "kind": 5, "version": 5}
+{"id": "l6_vcode_5100", "op": "l6_vcode_from_kind_version", "kind": 5, "version": 100}
+{"id": "l6_vcode_21001", "op": "l6_vcode_from_kind_version", "kind": 21, "version": 1}
+{"id": "l6_vcode_21002", "op": "l6_vcode_from_kind_version", "kind": 21, "version": 2}
+{"id": "l6_hy_5001_mid", "op": "l6_hybrid_5001_ab", "eta": 0.5, "ptop": 10.0, "pref": 1000.0, "rcoef": 1.6}
+{"id": "l6_hy_5001_scaled_ip1", "op": "l6_hybrid_5001_ab", "eta": 5000.0, "ptop": 10.0, "pref": 1000.0, "rcoef": 1.6}
+{"id": "l6_hy_5001_clipped_top", "op": "l6_hybrid_5001_ab", "eta": 0.005, "ptop": 10.0, "pref": 1000.0, "rcoef": 1.6}
+{"id": "l6_hy_5001_surface", "op": "l6_hybrid_5001_ab", "eta": 1.0, "ptop": 10.0, "pref": 1000.0, "rcoef": 1.6}
+{"id": "l6_px_5005_mid", "op": "l6_hybrid_pressure_ab", "a": 10.81977828, "b": 0.5, "p0_hpa": 1013.25, "pref_pa": 100000.0}
+{"id": "l6_px_5005_sfc", "op": "l6_hybrid_pressure_ab", "a": 11.51292546, "b": 1.0, "p0_hpa": 985.0, "pref_pa": 100000.0}
+{"id": "l6_px_5005_top", "op": "l6_hybrid_pressure_ab", "a": 6.90775528, "b": 0.0, "p0_hpa": 1013.25, "pref_pa": 100000.0}
+{"id": "l6_px_5002_pref800", "op": "l6_hybrid_pressure_ab", "a": 10.5, "b": 0.6, "p0_hpa": 1000.0, "pref_pa": 80000.0}
+{"id": "l6_px_5100_mid", "op": "l6_hybrid_pressure_abc", "a": 10.2, "b": 0.4, "c": 0.3, "p0_hpa": 990.0, "p0_ls_hpa": 1010.0, "pref_pa": 100000.0}
+{"id": "l6_px_5100_sfc", "op": "l6_hybrid_pressure_abc", "a": 11.51292546, "b": 1.0, "c": 0.0, "p0_hpa": 950.0, "p0_ls_hpa": 1005.0, "pref_pa": 100000.0}
+{"id": "l6_px_5100_equal_p0", "op": "l6_hybrid_pressure_abc", "a": 9.8, "b": 0.5, "c": 0.25, "p0_hpa": 1013.25, "p0_ls_hpa": 1013.25, "pref_pa": 100000.0}

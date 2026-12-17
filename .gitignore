@@ -1,0 +1,8 @@
+lean/.lake/
+adapters/rust_fstmeta/target/
+adapters/librmn_ref/librmn_ref.so
+adapters/librmn_ref/*.o
+adapters/librmn_ref/*.mod
+__pycache__/
+*.pyc
+*.pyo

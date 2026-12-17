@@ -1,0 +1,105 @@
+From ee03cbb70f43271b48d2032a26f7d3870563c7c3 Mon Sep 17 00:00:00 2001
+From: Sebastien Fortier <sebastien.fortier@ec.gc.ca>
+Date: Wed, 16 Dec 2026 20:57:58 +0000
+Subject: [PATCH] fix(rpn_grids): align decode_ps_ig_params with librmn real32
+ and add decode_l_ig_params (D22-D23)
+
+---
+ src/aether/rpn_grids.py | 58 +++++++++++++++++++++++++++++------------
+ 1 file changed, 42 insertions(+), 16 deletions(-)
+
+diff --git a/src/aether/rpn_grids.py b/src/aether/rpn_grids.py
+index 799d8a6..0d86b3e 100644
+--- a/src/aether/rpn_grids.py
++++ b/src/aether/rpn_grids.py
+@@ -211,45 +211,71 @@ def geographic_to_rotated_egrid(
+     return rlat, rlon
+ 
+ 
++def _xyfll32(
++    dlat: np.float32, dlon: np.float32, d60: np.float32, dgrw: np.float32, nhem: int
++) -> Tuple[np.float32, np.float32]:
++    """Geographic → pole-relative PS grid units in IEEE-754 float32 (librmn ``xyfll``)."""
++    dgtord = np.float32(1.7453292519943e-2)
++    re = np.float32(_PS_SCALE_60) * np.float32(_PS_EARTH_RADIUS) / d60
++    glon = -dlon if int(nhem) == 2 else dlon
++    glat = -dlat if int(nhem) == 2 else dlat
++    rlon = dgtord * (glon + dgrw)
++    rlat = dgtord * glat
++    sinlat = np.sin(rlat)
++    r = re * np.sqrt((np.float32(1.0) - sinlat) / (np.float32(1.0) + sinlat))
++    return np.float32(r * np.cos(rlon)), np.float32(r * np.sin(rlon))
++
++
+ def decode_ps_ig_params(
+     grtyp: str, ig1: int, ig2: int, ig3: int, ig4: int
+ ) -> Tuple[float, float, float, float]:
+     """Decode N/S ``ig1..ig4`` → ``(pi, pj, d60_m, dgrw_deg)``.
+ 
+     Port of librmn ``cigaxg('N'/'S')`` (old packing when ``ig4 < 32768``;
+-    new packing otherwise). Matches RPN ``decode_ps_ig_params``.
++    new packing otherwise, IEEE-754 float32).
+     """
+     g = str(grtyp).strip().upper()
+     if g not in {"N", "S"}:
+         raise ValueError(f"decode_ps_ig_params expects N/S; got {grtyp!r}")
+     if int(ig4) < 32768:
+         # Old packing: pi←ig2, pj←ig1 (note the swap vs raw ig order)
+-        pi = float(ig2) * 0.1
+-        pj = float(ig1) * 0.1
+-        d60 = float(ig4) * 100.0
+-        dgrw = float(ig3) * 0.01
+-        return pi, pj, d60, dgrw
++        pi = np.float32(ig2) * np.float32(0.1)
++        pj = np.float32(ig1) * np.float32(0.1)
++        d60 = np.float32(ig4) * np.float32(100.0)
++        dgrw = np.float32(ig3) * np.float32(0.01)
++        return float(pi), float(pj), float(d60), float(dgrw)
+ 
+-    # New packing: lat/lon of grid point (1,1) → pole-relative (pi, pj)
++    # New packing: lat/lon of grid point (1,1) → pole-relative (pi, pj) in float32
+     jg3 = int(ig3)
+     jg4 = int(ig4) - 32768
+-    d60 = float(ig1) * 100.0
++    d60 = np.float32(ig1) * np.float32(100.0)
+     if int(ig3) > 32767:
+-        d60 *= 10.0
++        d60 = d60 * np.float32(10.0)
+         jg3 = jg3 - 32768
+-    dgrw = float(ig2) * 0.1
++    dgrw = np.float32(ig2) * np.float32(0.1)
+     if jg4 > 16383:
+-        dgrw = 360.0 - dgrw
++        dgrw = np.float32(360.0) - dgrw
+         jg4 = jg4 - 16384
+-    dlat = 90.0 - (jg4 * 180.0 / 16383.0)
+-    dlon = jg3 * 360.0 / 32767.0
++    dlat = np.float32(90.0) - (np.float32(jg4) * np.float32(180.0) / np.float32(16383.0))
++    dlon = np.float32(jg3) * np.float32(360.0) / np.float32(32767.0)
+     nhem = 1 if g == "N" else 2
+-    x_rel, y_rel = _ps_xyfll(dlat, dlon, d60, dgrw, nhem)
+-    pi = 1.0 - x_rel
+-    pj = 1.0 - y_rel
++    x_rel, y_rel = _xyfll32(dlat, dlon, d60, dgrw, nhem)
++    pi = np.float32(1.0) - x_rel
++    pj = np.float32(1.0) - y_rel
+     return float(pi), float(pj), float(d60), float(dgrw)
+ 
+ 
++def decode_l_ig_params(
++    ig1: int, ig2: int, ig3: int, ig4: int
++) -> Tuple[float, float, float, float]:
++    """Decode L ``ig1..ig4`` → ``(lat0, lon0, dlat, dlon)`` (librmn ``cigaxg('L')``)."""
++    lat0 = np.float32(ig3) * np.float32(0.01) - np.float32(90.0)
++    lon0 = np.float32(ig4) * np.float32(0.01)
++    dlat = np.float32(ig1) * np.float32(0.01)
++    dlon = np.float32(ig2) * np.float32(0.01)
++    return float(lat0), float(lon0), float(dlat), float(dlon)
++
++
+ def _nint(x: float) -> int:
+     """Fortran ``nint``: nearest integer, ties away from zero."""
+     v = float(x)
+-- 
+2.34.1
+

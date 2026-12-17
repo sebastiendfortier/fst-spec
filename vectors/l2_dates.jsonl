@@ -1,0 +1,15 @@
+{"op": "l2_origin_date", "id": "l2_modern_origin_24h", "note": "Post-2000 24h forecast origin_date", "datev": 442288800, "deet": 3600, "npas": 24}
+{"op": "l2_origin_date", "id": "l2_modern_origin_subhour", "note": "Post-2000 5-min timestep (deet=300, npas=1)", "datev": 442288800, "deet": 300, "npas": 1}
+{"op": "l2_origin_date", "id": "l2_legacy_19950315_minus_24h_d5", "note": "Drift D5 (issue #42): pre-2000 March 15 1995 minus 24h (month >= 3)", "datev": 31595000, "deet": 3600, "npas": 24}
+{"op": "l2_origin_date", "id": "l2_legacy_19950101_minus_24h_d5b", "note": "Drift D5 (issue #42): pre-2000 Jan 1 1995 minus 24h (month <= 2)", "datev": 10195000, "deet": 3600, "npas": 24}
+{"op": "l2_incdatr", "id": "l2_incdatr_modern_plus_6h", "note": "Modern stamp +6 hours", "stamp": 442288800, "hours": 6.0}
+{"op": "l2_incdatr", "id": "l2_incdatr_pre1980_subhour_d6", "note": "Drift D6: 1980-01-01 00Z minus 5 min (tdate=-60 < 0, non-hourly)", "stamp": 123200000, "hours": -0.08333333333333333}
+{"op": "l2_npas_from_origin", "id": "l2_npas_24h", "note": "Standard 24h forecast with deet=3600", "dateo": 442202400, "datev": 442288800, "deet": 3600}
+{"op": "l2_npas_from_origin", "id": "l2_npas_deet_zero_d8", "note": "Drift D8: deet=0 (None vs 0)", "dateo": 442288800, "datev": 442288800, "deet": 0}
+{"op": "l2_stamp_to_iso", "id": "l2_iso_1980_epoch", "note": "TDSTART = 123200000 -> 1980-01-01T00:00:00", "stamp": 123200000}
+{"op": "l2_stamp_to_iso", "id": "l2_iso_1995_legacy", "note": "Legacy 1995-03-15 00Z stamp = 31595000", "stamp": 31595000}
+{"op": "l2_stamp_to_iso", "id": "l2_iso_unknown_neg1_d7", "note": "Drift D7: stamp=-1 (unknown sentinel)", "stamp": -1}
+{"op": "l2_stamp_to_iso", "id": "l2_iso_unknown_1073741821_d7b", "note": "Drift D7: stamp=1073741821 (UNKNOWN_DATE)", "stamp": 1073741821}
+{"op": "l2_stamp_to_iso", "id": "l2_iso_dummy_zero", "note": "Dummy stamp 0", "stamp": 0}
+{"op": "l2_stamp_to_iso", "id": "l2_iso_dummy_10101011", "note": "Dummy stamp 10101011", "stamp": 10101011}
+{"op": "l2_stamp_to_iso", "id": "l2_iso_dummy_101010101", "note": "Dummy stamp 101010101", "stamp": 101010101}

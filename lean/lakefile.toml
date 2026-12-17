@@ -1,0 +1,10 @@
+name = "fst-spec"
+version = "0.1.0"
+defaultTargets = ["FstSpec", "fst-spec-oracle"]
+
+[[lean_lib]]
+name = "FstSpec"
+
+[[lean_exe]]
+name = "fst-spec-oracle"
+root = "Main"

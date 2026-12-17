@@ -1,0 +1,33 @@
+{"op": "l3_decode_ip", "id": "l3_old_mb_500", "note": "Old-style pressure 500 mb", "ip": 500}
+{"op": "l3_decode_ip", "id": "l3_old_mb_1300", "note": "Old-style sub-mb 0.005 mb", "ip": 1300}
+{"op": "l3_decode_ip", "id": "l3_old_mb_1900", "note": "Old-style sub-10mb 5.0 mb", "ip": 1900}
+{"op": "l3_decode_ip", "id": "l3_old_sg_12000", "note": "Old-style sigma 1.0", "ip": 12000}
+{"op": "l3_decode_ip", "id": "l3_old_m_12201", "note": "Old-style height 1000 m", "ip": 12201}
+{"op": "l3_decode_ip", "id": "l3_old_arb_1199", "note": "Old-style arbitrary 1.0", "ip": 1199}
+{"op": "l3_decode_ip", "id": "l3_new_mb_500", "note": "New-style pressure 500 mb (kind=2, iexp=4, itemp=500)", "ip": 37749236}
+{"op": "l3_decode_ip", "id": "l3_new_kind15_d9", "note": "Drift D9: kind=15 (_0 vs empty pkind in ip_decode)", "ip": 251658282}
+{"op": "l3_decode_ip", "id": "l3_new_kind17_d9b", "note": "Drift D9: kind=17 ([] vs empty pkind in ip_decode)", "ip": 21971521}
+{"op": "l3_decode_ip", "id": "l3_new_kind21_sleve", "note": "New-style kind=21 (SLEVE hh) via kind=5 retry", "ip": 84386080}
+{"op": "l3_decode_ip", "id": "l3_invalid_kind9_d9c", "note": "Invalid kind=9 -> (-1, -999999.0)", "ip": 150995044}
+{"op": "l3_encode_ip1", "id": "l3_enc_mb_500", "note": "Encode 500 mb new-style", "level": 500.0, "kind": 2, "old_style": false}
+{"op": "l3_encode_ip1", "id": "l3_enc_hy_0_5", "note": "Encode 0.5 hy new-style", "level": 0.5, "kind": 5, "old_style": false}
+{"op": "l3_encode_ip1", "id": "l3_enc_m_neg10", "note": "Encode -10 m new-style", "level": -10.0, "kind": 0, "old_style": false}
+{"op": "l3_encode_ip1", "id": "l3_enc_kind15_42", "note": "Encode kind=15 val=42", "level": 42.0, "kind": 15, "old_style": false}
+{"op": "l3_encode_ip1", "id": "l3_enc_old_sg_1", "note": "Encode 1.0 sg old-style", "level": 1.0, "kind": 1, "old_style": true}
+{"op": "l3_is_surface", "id": "l3_surf_hy_exact", "note": "kind=5, value=1.0", "kind": 5, "value": 1.0}
+{"op": "l3_is_surface", "id": "l3_surf_hy_eps_d12", "note": "Drift D12: kind=5, value=1.0 - 1e-10", "kind": 5, "value": 0.9999999999}
+{"op": "l3_is_surface", "id": "l3_surf_M_1_5", "note": "kind=4, value=1.5", "kind": 4, "value": 1.5}
+{"op": "l3_is_surface", "id": "l3_surf_M_eps_d12b", "note": "Drift D12: kind=4, value=1.5 + 1e-10", "kind": 4, "value": 1.5000000001}
+{"op": "l3_build_interval", "id": "l3_int_tt_legacy_hours", "note": "Legacy hour interval on TT", "nomvar": "TT", "ip1": 12000, "ip2": 24, "ip3": 12}
+{"op": "l3_build_interval", "id": "l3_int_meta_bang_sf_d10", "note": "Drift D10: !!SF exclusion", "nomvar": "!!SF", "ip1": 12000, "ip2": 24, "ip3": 12}
+{"op": "l3_build_interval", "id": "l3_int_meta_e1_d10b", "note": "Drift D10: E1 exclusion", "nomvar": "E1", "ip1": 12000, "ip2": 24, "ip3": 12}
+{"op": "l3_build_interval", "id": "l3_int_invalid_kind_d11", "note": "Drift D11: both ip1 and ip3 invalid kind=-1", "nomvar": "TT", "ip1": 150994945, "ip2": 0, "ip3": 150994946}
+{"op": "l3_build_interval", "id": "l3_int_both_hours_d11b", "note": "Drift D11: both ip1 and ip2 have kind=10 matching ip3 (precedence)", "nomvar": "TT", "ip1": 171966470, "ip2": 171966488, "ip3": 171966476}
+{"id": "l3a_old_ip3_none", "op": "l3_build_interval_strict", "nomvar": "PR", "ip1": 0, "ip2": 48, "ip3": 47}
+{"id": "l3a_new_time_eq_none", "op": "l3_build_interval_strict", "nomvar": "TT", "ip1": 93423264, "ip2": 177209344, "ip3": 177209344}
+{"id": "l3a_new_time_window", "op": "l3_build_interval_strict", "nomvar": "PR", "ip1": 93423264, "ip2": 177209344, "ip3": 177199344}
+{"id": "l3b_old_accum_zero", "op": "l3_build_interval_legacy", "nomvar": "PR", "nature": "accumulated", "ip1": 0, "ip2": 48, "ip3": 0}
+{"id": "l3b_old_inst_zero", "op": "l3_build_interval_legacy", "nomvar": "HR", "nature": "instantaneous", "ip1": 12000, "ip2": 48, "ip3": 0}
+{"id": "l3b_old_eq_none", "op": "l3_build_interval_legacy", "nomvar": "BLSN", "nature": "instantaneous", "ip1": 0, "ip2": 48, "ip3": 48}
+{"id": "l3b_old_rolling", "op": "l3_build_interval_legacy", "nomvar": "PR", "nature": "accumulated", "ip1": 0, "ip2": 48, "ip3": 47}
+{"id": "l3b_old_ip3_gt_ip2", "op": "l3_build_interval_legacy", "nomvar": "LI", "nature": "instantaneous", "ip1": 26314400, "ip2": 48, "ip3": 500}

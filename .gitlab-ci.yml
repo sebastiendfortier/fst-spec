@@ -1,0 +1,10 @@
+stages:
+  - verify
+
+fst_spec_gate:
+  stage: verify
+  script:
+    - 'if grep -rn "\bsorry\b" lean/FstSpec/; then exit 1; fi'
+    - bash -lc 'source /fs/ssm/eccc/cmd/cmds/apps/lean/master/latest/etc/profile.d/lean.sh && cd lean && lake build'
+    - bash adapters/librmn_ref/build.sh
+    - python3 harness/ci_gate.py
